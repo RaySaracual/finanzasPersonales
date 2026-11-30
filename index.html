@@ -60,7 +60,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 600px;
+      max-width: 100%;
       min-height: 100dvh;
       background-color: var(--bg-primary);
       display: flex;
@@ -68,7 +68,7 @@
       padding-bottom: calc(28px + var(--safe-bottom));
     }
 
-    /* Sticky Mobile App Bar */
+    /* Sticky Mobile-First App Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -77,8 +77,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: calc(12px + var(--safe-top)) 16px 12px;
-      background: rgba(9, 9, 11, 0.86);
+      padding: calc(12px + var(--safe-top)) clamp(12px, 3vw, 24px) 12px;
+      background: rgba(9, 9, 11, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -89,7 +89,7 @@
     }
 
     .brand h1 {
-      font-size: 18px;
+      font-size: clamp(17px, 2.5vw, 21px);
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--brand-green);
@@ -109,15 +109,15 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      min-width: 40px;
-      height: 40px;
-      padding: 0 10px;
-      border-radius: 12px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 9px;
+      border-radius: 11px;
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
@@ -148,14 +148,21 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding: 14px 16px 0;
+      padding: 14px clamp(12px, 3vw, 24px) 0;
     }
 
-    /* Period Selector Bar */
+    /* Period Selector & Actions Bar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .controls-row {
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
     }
 
     .month-selector {
@@ -170,9 +177,9 @@
       background-color: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 0 34px 0 14px;
+      padding: 0 34px 0 12px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.2px;
       text-transform: uppercase;
@@ -185,7 +192,7 @@
     .month-selector::after {
       content: "▾";
       position: absolute;
-      right: 13px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -220,6 +227,24 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-color);
       font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-export {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #031522;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
+      white-space: nowrap;
     }
 
     /* Alerts Panel */
@@ -239,7 +264,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* Dashboard */
+    /* Responsive Dashboard Bento Grid */
     .dashboard {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -253,11 +278,13 @@
       border: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 4px;
+      min-width: 0;
     }
 
     .card h3 {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -265,7 +292,7 @@
     }
 
     .card .amount {
-      font-size: 17px;
+      font-size: clamp(15px, 3.8vw, 19px);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.3px;
@@ -278,7 +305,7 @@
     .card.disfrute .amount { color: var(--brand-blue); }
 
     .card.liquidez {
-      grid-column: span 2;
+      grid-column: 1 / -1;
       padding: 16px;
       background: linear-gradient(145deg, rgba(0, 230, 118, 0.11), rgba(26, 26, 33, 0.95));
       border-color: rgba(0, 230, 118, 0.28);
@@ -290,6 +317,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
@@ -302,7 +330,7 @@
     }
 
     .card.liquidez .amount {
-      font-size: 28px;
+      font-size: clamp(24px, 6.5vw, 32px);
       color: var(--brand-green);
       letter-spacing: -0.6px;
     }
@@ -333,9 +361,7 @@
       color: var(--brand-red);
     }
 
-    .progress-wrap {
-      margin-top: 2px;
-    }
+    .progress-wrap { margin-top: 2px; }
     .progress-header {
       display: flex;
       justify-content: space-between;
@@ -358,28 +384,20 @@
       transition: width 0.3s ease;
     }
 
-    /* Export CTA */
-    .btn-export {
-      width: 100%;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-      color: #031522;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
+    /* Sections Responsive Grid */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
     }
 
-    /* Collapsible Sections */
     .section-box {
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       overflow: hidden;
+      min-width: 0;
     }
 
     .section-header {
@@ -408,12 +426,10 @@
       flex-shrink: 0;
     }
 
-    .section-title-wrap {
-      min-width: 0;
-    }
+    .section-title-wrap { min-width: 0; }
 
     .section-title {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
       text-transform: uppercase;
@@ -432,19 +448,20 @@
     .section-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .btn-add {
       height: 34px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 10px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--brand-blue);
       border: 1px solid rgba(56, 189, 248, 0.28);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .chevron {
@@ -454,13 +471,8 @@
       padding: 4px;
     }
 
-    .section-box.collapsed .chevron {
-      transform: rotate(-90deg);
-    }
-
-    .section-box.collapsed .items-list {
-      display: none;
-    }
+    .section-box.collapsed .chevron { transform: rotate(-90deg); }
+    .section-box.collapsed .items-list { display: none; }
 
     /* Mobile-First Stacked Item Cards */
     .items-list {
@@ -490,13 +502,8 @@
       transition: opacity 0.2s ease;
     }
 
-    .item-card.is-paid {
-      opacity: 0.52;
-    }
-
-    .item-card.is-paid .input-text {
-      text-decoration: line-through;
-    }
+    .item-card.is-paid { opacity: 0.52; }
+    .item-card.is-paid .input-text { text-decoration: line-through; }
 
     .item-row-top {
       display: flex;
@@ -519,7 +526,7 @@
       background: var(--bg-input);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 10px;
       font-size: 16px;
       outline: none;
@@ -546,7 +553,7 @@
 
     .item-row-bottom {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       padding-left: 30px;
     }
@@ -559,12 +566,13 @@
       position: relative;
       display: flex;
       align-items: center;
+      min-width: 0;
     }
 
     .currency-prefix {
       position: absolute;
       left: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       pointer-events: none;
@@ -572,6 +580,7 @@
 
     .input-date {
       width: 100%;
+      min-width: 0;
       height: 38px;
       background: var(--bg-input);
       color: var(--text-secondary);
@@ -584,11 +593,12 @@
 
     .input-num {
       width: 100%;
+      min-width: 0;
       height: 38px;
       background: var(--bg-input);
       color: var(--text-main);
       border: 1px solid var(--border-color);
-      padding: 0 10px 0 38px;
+      padding: 0 10px 0 36px;
       border-radius: 10px;
       font-size: 16px;
       font-weight: 700;
@@ -597,7 +607,7 @@
       outline: none;
     }
 
-    /* Bottom-Sheet Modals on Mobile */
+    /* Modals (Bottom-Sheet on Mobile, Centered Dialog on Tablet/Desktop) */
     .modal {
       display: none;
       position: fixed;
@@ -617,12 +627,16 @@
       border-bottom: none;
       border-radius: 22px 22px 0 0;
       width: 100%;
-      max-width: 540px;
-      max-height: 88dvh;
+      max-width: 760px;
+      max-height: 90dvh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.65);
       padding-bottom: var(--safe-bottom);
+    }
+
+    .modal-content.compact {
+      max-width: 520px;
     }
 
     .sheet-handle {
@@ -662,16 +676,285 @@
     .report-body-container {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
       background: var(--bg-primary);
     }
 
-    .report-text {
+    /* Executive PDF / Report Sheet Styling (Responsive in Modal & Crisp in Print) */
+    .pdf-sheet {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: clamp(16px, 4vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .pdf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .pdf-brand h3 {
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.4px;
+    }
+
+    .pdf-brand p {
       font-size: 12px;
-      line-height: 1.6;
-      color: #e5e5ea;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .pdf-meta {
+      text-align: left;
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .pdf-period-tag {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .pdf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pdf-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .pdf-kpi.highlight {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .pdf-kpi.highlight.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .pdf-kpi.highlight.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .pdf-kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .pdf-kpi-value {
+      font-size: clamp(15px, 3.2vw, 19px);
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+    }
+
+    .pdf-kpi-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .pdf-dist-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .pdf-dist-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .pdf-dist-bar {
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+    }
+
+    .pdf-dist-seg { height: 100%; }
+    .seg-fijos { background: #334155; }
+    .seg-extras { background: #f97316; }
+    .seg-disfrute { background: #0284c7; }
+    .seg-libre { background: #10b981; }
+
+    .pdf-dist-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #334155;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .pdf-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pdf-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border-left: 4px solid #0f172a;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pdf-section-head.green { border-left-color: #10b981; }
+    .pdf-section-head.orange { border-left-color: #f97316; }
+    .pdf-section-head.blue { border-left-color: #0284c7; }
+
+    .pdf-section-head h4 {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .pdf-section-head span {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .pdf-table th {
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #64748b;
+      padding: 6px 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .pdf-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    .pdf-table td.num,
+    .pdf-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pdf-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pdf-badge.paid {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pdf-badge.pending {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .pdf-pending-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pdf-pending-box h4 {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #9a3412;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pdf-pending-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: #431407;
+    }
+
+    .pdf-footer {
+      text-align: center;
+      font-size: 10.5px;
+      color: #94a3b8;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
     }
 
     .backup-textarea {
@@ -756,9 +1039,7 @@
       gap: 20px;
     }
 
-    .pin-overlay.visible {
-      display: flex;
-    }
+    .pin-overlay.visible { display: flex; }
 
     .pin-box {
       width: 100%;
@@ -770,23 +1051,10 @@
       gap: 16px;
     }
 
-    .pin-box h2 {
-      font-size: 20px;
-      color: var(--brand-green);
-      font-weight: 800;
-    }
+    .pin-box h2 { font-size: 20px; color: var(--brand-green); font-weight: 800; }
+    .pin-box p { font-size: 13px; color: var(--text-muted); }
 
-    .pin-box p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .pin-dots {
-      display: flex;
-      gap: 14px;
-      margin: 6px 0;
-    }
-
+    .pin-dots { display: flex; gap: 14px; margin: 6px 0; }
     .pin-dot {
       width: 14px;
       height: 14px;
@@ -795,17 +1063,9 @@
       background: transparent;
       transition: background 0.15s, border-color 0.15s;
     }
+    .pin-dot.filled { background: var(--brand-green); border-color: var(--brand-green); }
 
-    .pin-dot.filled {
-      background: var(--brand-green);
-      border-color: var(--brand-green);
-    }
-
-    .pin-error {
-      color: var(--brand-red);
-      font-size: 12.5px;
-      min-height: 18px;
-    }
+    .pin-error { color: var(--brand-red); font-size: 12.5px; min-height: 18px; }
 
     .pin-keypad {
       display: grid;
@@ -828,10 +1088,7 @@
       justify-content: center;
     }
 
-    .pin-key.muted {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
+    .pin-key.muted { font-size: 14px; color: var(--text-muted); }
 
     .pin-input-field {
       width: 100%;
@@ -869,18 +1126,27 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Small Mobile (< 360px) extra safety */
+    @media (max-width: 359px) {
+      .item-row-bottom {
+        grid-template-columns: 1fr;
+        padding-left: 0;
+      }
+      .pdf-kpi-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Tablet / Desktop Enhancements */
-    @media (min-width: 560px) {
+    /* Tablet & Larger Phones (>= 600px) */
+    @media (min-width: 600px) {
       body {
-        padding: 20px 16px;
+        padding: 18px 16px;
       }
 
       .app-shell {
+        max-width: 780px;
         min-height: auto;
         background: var(--bg-surface);
         border: 1px solid var(--border-color);
@@ -890,49 +1156,34 @@
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       }
 
-      .topbar {
-        padding: 14px 20px;
-      }
+      .icon-btn .btn-label { display: inline; }
 
-      .icon-btn .btn-label {
-        display: inline;
-      }
-
-      .main-content {
-        padding: 16px 20px 0;
-      }
-
-      .modal {
+      .toolbar {
+        flex-direction: row;
         align-items: center;
-        padding: 16px;
       }
 
-      .modal-content {
-        border-radius: 18px;
-        border-bottom: 1px solid var(--border-color);
-        padding-bottom: 0;
+      .controls-row { flex: 1; }
+      .btn-export { width: auto; flex-shrink: 0; }
+
+      .dashboard {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
 
-      .sheet-handle {
-        display: none;
+      .pdf-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
-    }
 
-    @media (min-width: 600px) {
+      .pdf-meta { text-align: right; }
+
       .item-card {
         flex-direction: row;
         align-items: center;
         padding: 8px 10px;
       }
 
-      .item-row-top {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .item-row-top .btn-del-item {
-        order: 3;
-      }
+      .item-row-top { flex: 1; min-width: 0; }
+      .item-row-top .btn-del-item { order: 3; }
 
       .item-row-bottom {
         padding-left: 0;
@@ -942,36 +1193,141 @@
         flex-shrink: 0;
       }
 
-      .input-text {
-        height: 36px;
-        font-size: 13.5px;
+      .input-text { height: 36px; font-size: 13.5px; }
+      .input-date { width: 126px; height: 36px; font-size: 12px; }
+      .input-num { width: 122px; height: 36px; font-size: 13.5px; }
+      .btn-del-item { width: 34px; height: 34px; }
+
+      .modal {
+        align-items: center;
+        padding: 18px;
       }
 
-      .input-date {
-        width: 126px;
-        height: 36px;
-        font-size: 12px;
+      .modal-content {
+        border-radius: 18px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0;
       }
 
+      .sheet-handle { display: none; }
+    }
+
+    /* Desktop / Laptop Wide Layout (>= 960px) */
+    @media (min-width: 960px) {
+      body {
+        padding: 24px 24px;
+      }
+
+      .app-shell {
+        max-width: 1140px;
+      }
+
+      .dashboard {
+        grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+      }
+
+      .card.liquidez {
+        grid-column: span 1;
+      }
+
+      .sections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      /* In 2-column desktop cards, keep item inputs stacked cleanly so descriptions stay wide */
+      .item-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+      }
+
+      .item-row-bottom {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-left: 30px;
+      }
+
+      .item-row-bottom.no-date {
+        grid-template-columns: 1fr;
+      }
+
+      .input-date,
       .input-num {
-        width: 122px;
-        height: 36px;
-        font-size: 13.5px;
-      }
-
-      .btn-del-item {
-        width: 34px;
-        height: 34px;
+        width: 100%;
       }
     }
 
+    /* Crisp Print / PDF Output (A4, Letter, Mobile PDF) */
+    @page {
+      size: auto;
+      margin: 12mm;
+    }
+
     @media print {
-      body { background: #fff; color: #000; padding: 0; }
-      .app-shell, .modal-header button, .modal-footer, .sheet-handle, .pin-overlay, .toast { display: none !important; }
-      .modal { position: static; background: #fff; display: block !important; padding: 0; }
-      .modal-content { border: none; box-shadow: none; max-width: 100%; max-height: none; }
-      .report-body-container { background: #fff; padding: 0; }
-      .report-text { color: #000; font-size: 12px; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        display: block !important;
+      }
+
+      .app-shell,
+      .modal-header,
+      .modal-footer,
+      .sheet-handle,
+      .pin-overlay,
+      .toast,
+      #backupModal,
+      #pinModal {
+        display: none !important;
+      }
+
+      #reportModal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+
+      #reportModal .modal-content {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+      }
+
+      #reportModal .report-body-container {
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .pdf-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        gap: 14px !important;
+      }
+
+      .pdf-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+
+      .pdf-meta {
+        text-align: right !important;
+      }
     }
   </style>
 </head>
@@ -1026,12 +1382,15 @@
   </header>
 
   <main class="main-content">
-    <div class="controls-row">
-      <div class="month-selector">
-        <select id="monthSelect" onchange="loadPeriod()" aria-label="Seleccionar periodo"></select>
+    <div class="toolbar">
+      <div class="controls-row">
+        <div class="month-selector">
+          <select id="monthSelect" onchange="loadPeriod()" aria-label="Seleccionar periodo"></select>
+        </div>
+        <button class="btn-month" onclick="addNewPeriod()">+ Mes</button>
+        <button class="btn-reset" onclick="resetCurrentPeriod()" title="Vaciar mes actual">Vaciar</button>
       </div>
-      <button class="btn-month" onclick="addNewPeriod()">+ Mes</button>
-      <button class="btn-reset" onclick="resetCurrentPeriod()" title="Vaciar mes actual">Vaciar</button>
+      <button class="btn-export" onclick="exportFinancialReport()">📄 Estado Financiero / PDF</button>
     </div>
 
     <div class="alerts-panel" id="alertsPanel">
@@ -1045,7 +1404,7 @@
           <span class="status-pill" id="liquidezBadge">Saludable</span>
         </div>
         <div class="amount" id="dashLiquidez">RD$ 0</div>
-        <div class="sub" id="dashSubLiquidez">Comprometido: RD$ 0 | Pagado: 0/0</div>
+        <div class="sub" id="dashSubLiquidez">Comprometido: RD$ 0 · Pagado: 0/0</div>
         <div class="progress-wrap">
           <div class="progress-header">
             <span>Ejecución de compromisos</span>
@@ -1073,79 +1432,79 @@
       </div>
     </section>
 
-    <button class="btn-export" onclick="exportFinancialReport()">📊 Exportar Estado Financiero</button>
-
-    <section class="section-box" id="sec-ingresos">
-      <div class="section-header" onclick="toggleSection('sec-ingresos')">
-        <div class="section-title-group">
-          <span class="section-dot" style="background: var(--brand-green);"></span>
-          <div class="section-title-wrap">
-            <div class="section-title">Bloque 0 · Ingresos Netos</div>
-            <span class="section-subtotal" id="subIngresos">RD$ 0</span>
+    <div class="sections-grid">
+      <section class="section-box" id="sec-ingresos">
+        <div class="section-header" onclick="toggleSection('sec-ingresos')">
+          <div class="section-title-group">
+            <span class="section-dot" style="background: var(--brand-green);"></span>
+            <div class="section-title-wrap">
+              <div class="section-title">Bloque 0 · Ingresos Netos</div>
+              <span class="section-subtotal" id="subIngresos">RD$ 0</span>
+            </div>
+          </div>
+          <div class="section-actions">
+            <button class="btn-add" onclick="event.stopPropagation(); addItem('ingresos')">+ Item</button>
+            <span class="chevron">▾</span>
           </div>
         </div>
-        <div class="section-actions">
-          <button class="btn-add" onclick="event.stopPropagation(); addItem('ingresos')">+ Item</button>
-          <span class="chevron">▾</span>
-        </div>
-      </div>
-      <div class="items-list" id="bodyIngresos"></div>
-    </section>
+        <div class="items-list" id="bodyIngresos"></div>
+      </section>
 
-    <section class="section-box" id="sec-fijos">
-      <div class="section-header" onclick="toggleSection('sec-fijos')">
-        <div class="section-title-group">
-          <span class="section-dot" style="background: var(--text-main);"></span>
-          <div class="section-title-wrap">
-            <div class="section-title">Bloque 1 · Gastos Fijos</div>
-            <span class="section-subtotal" id="subFijos">RD$ 0</span>
+      <section class="section-box" id="sec-fijos">
+        <div class="section-header" onclick="toggleSection('sec-fijos')">
+          <div class="section-title-group">
+            <span class="section-dot" style="background: var(--text-main);"></span>
+            <div class="section-title-wrap">
+              <div class="section-title">Bloque 1 · Gastos Fijos</div>
+              <span class="section-subtotal" id="subFijos">RD$ 0</span>
+            </div>
+          </div>
+          <div class="section-actions">
+            <button class="btn-add" onclick="event.stopPropagation(); addItem('fijos')">+ Item</button>
+            <span class="chevron">▾</span>
           </div>
         </div>
-        <div class="section-actions">
-          <button class="btn-add" onclick="event.stopPropagation(); addItem('fijos')">+ Item</button>
-          <span class="chevron">▾</span>
-        </div>
-      </div>
-      <div class="items-list" id="bodyFijos"></div>
-    </section>
+        <div class="items-list" id="bodyFijos"></div>
+      </section>
 
-    <section class="section-box" id="sec-extras">
-      <div class="section-header" onclick="toggleSection('sec-extras')">
-        <div class="section-title-group">
-          <span class="section-dot" style="background: var(--brand-orange);"></span>
-          <div class="section-title-wrap">
-            <div class="section-title">Bloque 2 · Pasivos y Vencimientos</div>
-            <span class="section-subtotal" id="subExtras">RD$ 0</span>
+      <section class="section-box" id="sec-extras">
+        <div class="section-header" onclick="toggleSection('sec-extras')">
+          <div class="section-title-group">
+            <span class="section-dot" style="background: var(--brand-orange);"></span>
+            <div class="section-title-wrap">
+              <div class="section-title">Bloque 2 · Pasivos y Vencimientos</div>
+              <span class="section-subtotal" id="subExtras">RD$ 0</span>
+            </div>
+          </div>
+          <div class="section-actions">
+            <button class="btn-add" onclick="event.stopPropagation(); addItem('extras')">+ Item</button>
+            <span class="chevron">▾</span>
           </div>
         </div>
-        <div class="section-actions">
-          <button class="btn-add" onclick="event.stopPropagation(); addItem('extras')">+ Item</button>
-          <span class="chevron">▾</span>
-        </div>
-      </div>
-      <div class="items-list" id="bodyExtras"></div>
-    </section>
+        <div class="items-list" id="bodyExtras"></div>
+      </section>
 
-    <section class="section-box" id="sec-disfrute">
-      <div class="section-header" onclick="toggleSection('sec-disfrute')">
-        <div class="section-title-group">
-          <span class="section-dot" style="background: var(--brand-blue);"></span>
-          <div class="section-title-wrap">
-            <div class="section-title">Bloque 3 · Asignaciones y Estilo</div>
-            <span class="section-subtotal" id="subDisfrute">RD$ 0</span>
+      <section class="section-box" id="sec-disfrute">
+        <div class="section-header" onclick="toggleSection('sec-disfrute')">
+          <div class="section-title-group">
+            <span class="section-dot" style="background: var(--brand-blue);"></span>
+            <div class="section-title-wrap">
+              <div class="section-title">Bloque 3 · Asignaciones y Estilo</div>
+              <span class="section-subtotal" id="subDisfrute">RD$ 0</span>
+            </div>
+          </div>
+          <div class="section-actions">
+            <button class="btn-add" onclick="event.stopPropagation(); addItem('disfrute')">+ Item</button>
+            <span class="chevron">▾</span>
           </div>
         </div>
-        <div class="section-actions">
-          <button class="btn-add" onclick="event.stopPropagation(); addItem('disfrute')">+ Item</button>
-          <span class="chevron">▾</span>
-        </div>
-      </div>
-      <div class="items-list" id="bodyDisfrute"></div>
-    </section>
+        <div class="items-list" id="bodyDisfrute"></div>
+      </section>
+    </div>
   </main>
 </div>
 
-<!-- MODAL DE REPORTE -->
+<!-- MODAL DE REPORTE / PDF EJECUTIVO -->
 <div class="modal" id="reportModal" onclick="backdropClose(event, 'reportModal')">
   <div class="modal-content">
     <div class="sheet-handle"></div>
@@ -1154,18 +1513,18 @@
       <button class="btn-close" onclick="closeModal('reportModal')">✕</button>
     </div>
     <div class="report-body-container">
-      <div class="report-text" id="reportTextContainer"></div>
+      <div id="reportHtmlContainer"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn-secondary" onclick="copyReportText()">📋 Copiar</button>
-      <button class="btn-primary" onclick="window.print()">🖨️ PDF / Imprimir</button>
+      <button class="btn-secondary" onclick="copyReportText()">📋 Copiar Resumen</button>
+      <button class="btn-primary" onclick="window.print()">🖨️ Guardar PDF / Imprimir</button>
     </div>
   </div>
 </div>
 
 <!-- MODAL DE RESPALDO JSON -->
 <div class="modal" id="backupModal" onclick="backdropClose(event, 'backupModal')">
-  <div class="modal-content">
+  <div class="modal-content compact">
     <div class="sheet-handle"></div>
     <div class="modal-header">
       <h2>Respaldo y Sincronización</h2>
@@ -1190,7 +1549,7 @@
 
 <!-- MODAL DE CONFIGURACIÓN DE PIN LOCAL -->
 <div class="modal" id="pinModal" onclick="backdropClose(event, 'pinModal')">
-  <div class="modal-content">
+  <div class="modal-content compact">
     <div class="sheet-handle"></div>
     <div class="modal-header">
       <h2>Bloqueo Local con PIN</h2>
@@ -1233,6 +1592,7 @@
   let workingMemory = {};
   let pinBuffer = '';
   let toastTimer = null;
+  let lastPlainReportText = '';
 
   function showToast(message) {
     const toast = document.getElementById('toast');
@@ -1679,27 +2039,157 @@
     document.getElementById('pinError').innerText = '';
   }
 
-  /* REPORTES Y RESPALDO */
+  /* ESTADO FINANCIERO EJECUTIVO & PDF */
+  function buildPdfSectionHtml(title, items, subtotal, accentClass = '', showDate = true) {
+    const rows = items.length > 0
+      ? items.map(item => `
+          <tr>
+            <td>${escapeHtml(item.desc || 'Sin descripción')}</td>
+            ${showDate ? `<td>${escapeHtml(item.vence || '—')}</td>` : ''}
+            <td><span class="pdf-badge ${item.pagado ? 'paid' : 'pending'}">${item.pagado ? 'Pagado' : 'Pendiente'}</span></td>
+            <td class="num"><b>${formatCurrency(item.monto)}</b></td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="${showDate ? 4 : 3}" style="color:#94a3b8; text-align:center; padding:10px;">Sin registros en este bloque</td></tr>`;
+
+    return `
+      <div class="pdf-section">
+        <div class="pdf-section-head ${accentClass}">
+          <h4>${title}</h4>
+          <span>${formatCurrency(subtotal)}</span>
+        </div>
+        <div class="pdf-table-wrap">
+          <table class="pdf-table">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                ${showDate ? '<th>Vence</th>' : ''}
+                <th>Estado</th>
+                <th class="num">Monto</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function exportFinancialReport() {
     const period = getSelectedPeriod();
-    const data = workingMemory[period];
-    const sumIngresos = (data.ingresos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
-    const sumFijos = (data.fijos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
-    const sumExtras = (data.extras || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
-    const sumDisfrute = (data.disfrute || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
-    const netoLiquidez = sumIngresos - sumFijos - sumExtras - sumDisfrute;
+    const periodLabel = period.replace(/_/g, ' ');
+    const data = workingMemory[period] || createEmptyPeriod();
+
+    const ingresos = data.ingresos || [];
+    const fijos = data.fijos || [];
+    const extras = data.extras || [];
+    const disfrute = data.disfrute || [];
+
+    const sumIngresos = ingresos.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
+    const sumFijos = fijos.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
+    const sumExtras = extras.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
+    const sumDisfrute = disfrute.reduce((acc, i) => acc + (Number(i.monto) || 0), 0);
+    const totalComprometido = sumFijos + sumExtras + sumDisfrute;
+    const netoLiquidez = sumIngresos - totalComprometido;
+
+    const allExpenses = [...fijos, ...extras, ...disfrute];
+    const paidCount = allExpenses.filter(i => i.pagado).length;
+    const totalCount = allExpenses.length;
+    const pctDone = totalCount > 0 ? Math.round((paidCount / totalCount) * 100) : 0;
+    const pendienteMonto = allExpenses.reduce((acc, i) => acc + (!i.pagado ? (Number(i.monto) || 0) : 0), 0);
 
     const pct = val => sumIngresos > 0 ? ((val / sumIngresos) * 100).toFixed(1) : "0.0";
+    const barBase = Math.max(sumIngresos, totalComprometido, 1);
+    const wFijos = Math.min(100, (sumFijos / barBase) * 100).toFixed(1);
+    const wExtras = Math.min(100, (sumExtras / barBase) * 100).toFixed(1);
+    const wDisfrute = Math.min(100, (sumDisfrute / barBase) * 100).toFixed(1);
+    const wLibre = netoLiquidez > 0 ? Math.min(100, (netoLiquidez / barBase) * 100).toFixed(1) : "0";
 
-    const pendientes = [...(data.fijos || []), ...(data.extras || []), ...(data.disfrute || [])]
-      .filter(i => !i.pagado)
-      .map(i => `  - [ ] ${i.desc || 'Sin título'}: ${formatCurrency(i.monto)}${i.vence ? ` (Vence: ${i.vence})` : ''}`)
-      .join("\n") || "  - Todo liquidado en este periodo.";
+    const liquidezClass = netoLiquidez < 0 ? 'danger' : (sumIngresos > 0 && (netoLiquidez / sumIngresos) < 0.08 ? 'warn' : '');
+    const todayStr = new Date().toLocaleDateString('es-DO', { year: 'numeric', month: 'long', day: 'numeric' });
 
-    const reportText = `======================================
+    const pendingItems = allExpenses.filter(i => !i.pagado);
+    const pendingListHtml = pendingItems.length > 0
+      ? pendingItems.map(i => `<li>• <b>${escapeHtml(i.desc || 'Sin título')}</b>: ${formatCurrency(i.monto)}${i.vence ? ` <span>(Vence: ${escapeHtml(i.vence)})</span>` : ''}</li>`).join('')
+      : `<li>✓ Todos los compromisos de este periodo están liquidados.</li>`;
+
+    const reportHtml = `
+      <article class="pdf-sheet">
+        <div class="pdf-header">
+          <div class="pdf-brand">
+            <h3>FinanzasPro AI</h3>
+            <p>Estado Financiero Ejecutivo · Flujo de Caja</p>
+          </div>
+          <div class="pdf-meta">
+            <div class="pdf-period-tag">${escapeHtml(periodLabel)}</div>
+            <div>Moneda: Pesos Dominicanos (RD$)</div>
+            <div>Emitido: ${escapeHtml(todayStr)}</div>
+          </div>
+        </div>
+
+        <div class="pdf-kpi-grid">
+          <div class="pdf-kpi">
+            <div class="pdf-kpi-label">Ingresos Totales</div>
+            <div class="pdf-kpi-value">${formatCurrency(sumIngresos)}</div>
+            <div class="pdf-kpi-sub">100% del periodo</div>
+          </div>
+          <div class="pdf-kpi">
+            <div class="pdf-kpi-label">Comprometido</div>
+            <div class="pdf-kpi-value">${formatCurrency(totalComprometido)}</div>
+            <div class="pdf-kpi-sub">${pct(totalComprometido)}% de ingresos</div>
+          </div>
+          <div class="pdf-kpi">
+            <div class="pdf-kpi-label">Pendiente Pago</div>
+            <div class="pdf-kpi-value">${formatCurrency(pendienteMonto)}</div>
+            <div class="pdf-kpi-sub">Ejecutado: ${paidCount}/${totalCount} (${pctDone}%)</div>
+          </div>
+          <div class="pdf-kpi highlight ${liquidezClass}">
+            <div class="pdf-kpi-label">Margen Libre</div>
+            <div class="pdf-kpi-value">${formatCurrency(netoLiquidez)}</div>
+            <div class="pdf-kpi-sub">${pct(netoLiquidez)}% disponible</div>
+          </div>
+        </div>
+
+        <div class="pdf-dist-box">
+          <div class="pdf-dist-title">Distribución del Flujo</div>
+          <div class="pdf-dist-bar">
+            <div class="pdf-dist-seg seg-fijos" style="width:${wFijos}%"></div>
+            <div class="pdf-dist-seg seg-extras" style="width:${wExtras}%"></div>
+            <div class="pdf-dist-seg seg-disfrute" style="width:${wDisfrute}%"></div>
+            <div class="pdf-dist-seg seg-libre" style="width:${wLibre}%"></div>
+          </div>
+          <div class="pdf-dist-legend">
+            <span class="legend-item"><span class="legend-dot seg-fijos"></span>Fijos: ${pct(sumFijos)}%</span>
+            <span class="legend-item"><span class="legend-dot seg-extras"></span>Pasivos: ${pct(sumExtras)}%</span>
+            <span class="legend-item"><span class="legend-dot seg-disfrute"></span>Asignaciones: ${pct(sumDisfrute)}%</span>
+            <span class="legend-item"><span class="legend-dot seg-libre"></span>Margen Libre: ${pct(Math.max(0, netoLiquidez))}%</span>
+          </div>
+        </div>
+
+        ${buildPdfSectionHtml('Bloque 0 · Ingresos Netos', ingresos, sumIngresos, 'green', false)}
+        ${buildPdfSectionHtml('Bloque 1 · Gastos Fijos', fijos, sumFijos, '', true)}
+        ${buildPdfSectionHtml('Bloque 2 · Pasivos y Vencimientos', extras, sumExtras, 'orange', true)}
+        ${buildPdfSectionHtml('Bloque 3 · Asignaciones y Estilo', disfrute, sumDisfrute, 'blue', true)}
+
+        <div class="pdf-pending-box">
+          <h4>Compromisos Pendientes de Ejecutar (${pendingItems.length})</h4>
+          <ul class="pdf-pending-list">${pendingListHtml}</ul>
+        </div>
+
+        <div class="pdf-footer">
+          Documento privado generado localmente en tu dispositivo por FinanzasPro AI · ${escapeHtml(todayStr)}
+        </div>
+      </article>
+    `;
+
+    const pendientesTxt = pendingItems.length > 0
+      ? pendingItems.map(i => `  - [ ] ${i.desc || 'Sin título'}: ${formatCurrency(i.monto)}${i.vence ? ` (Vence: ${i.vence})` : ''}`).join("\n")
+      : "  - Todo liquidado en este periodo.";
+
+    lastPlainReportText = `======================================
  ESTADO FINANCIERO EJECUTIVO
 ======================================
-PERIODO: ${period.replace(/_/g, ' ')}
+PERIODO: ${periodLabel}
 MONEDA : Pesos Dominicanos (RD$)
 --------------------------------------
 RESUMEN DEL PERIODO:
@@ -1709,21 +2199,21 @@ RESUMEN DEL PERIODO:
 • Asignaciones     : ${formatCurrency(sumDisfrute)} (${pct(sumDisfrute)}%)
 --------------------------------------
 » MARGEN LIBRE     : ${formatCurrency(netoLiquidez)} (${pct(netoLiquidez)}%)
+» PENDIENTE PAGO   : ${formatCurrency(pendienteMonto)} (${paidCount}/${totalCount} pagados)
 
 COMPROMISOS PENDIENTES DE EJECUTAR:
-${pendientes}
+${pendientesTxt}
 
-Generado el ${new Date().toLocaleDateString('es-DO')} por FinanzasPro AI.`;
+Generado el ${todayStr} por FinanzasPro AI.`;
 
-    document.getElementById('modalPeriodTitle').innerText = `REPORTE: ${period.replace(/_/g, ' ')}`;
-    document.getElementById('reportTextContainer').innerText = reportText;
+    document.getElementById('modalPeriodTitle').innerText = `REPORTE: ${periodLabel}`;
+    document.getElementById('reportHtmlContainer').innerHTML = reportHtml;
     document.getElementById('reportModal').style.display = "flex";
   }
 
   function copyReportText() {
-    const text = document.getElementById('reportTextContainer').innerText;
-    navigator.clipboard.writeText(text)
-      .then(() => showToast("Reporte copiado al portapapeles"))
+    navigator.clipboard.writeText(lastPlainReportText)
+      .then(() => showToast("Resumen copiado al portapapeles"))
       .catch(() => showToast("No se pudo copiar automáticamente"));
   }
 
