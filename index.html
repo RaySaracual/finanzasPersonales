@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FinanzasPro AI">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>FinanzasPro AI - Control Patrimonial</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-surface: #121216;
+      --bg-card: #1a1a21;
+      --bg-elevated: #22222b;
+      --bg-input: #0d0d11;
+      --text-main: #f4f4f6;
+      --text-secondary: #b4b4c4;
+      --text-muted: #828296;
+      --brand-green: #00e676;
+      --brand-blue: #38bdf8;
+      --brand-orange: #ff9f1c;
+      --brand-red: #ff5c5c;
+      --border-color: #272732;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      background-color: var(--bg-primary);
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      min-height: 100dvh;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+
+    /* Sticky Mobile App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--brand-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn .btn-label { display: none; font-size: 12px; }
+    .icon-btn.notif-active {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: rgba(0, 230, 118, 0.35);
+      color: var(--brand-green);
+    }
+    .icon-btn.pin-active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--brand-blue);
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 14px 16px 0;
+    }
+
+    /* Period Selector Bar */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-selector {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+    }
+
+    .month-selector select {
+      width: 100%;
+      height: 44px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0 34px 0 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .month-selector::after {
+      content: "▾";
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.1s, background 0.15s;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-month {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--brand-green);
+      color: #04130a;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-reset {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+
+    /* Alerts Panel */
+    .alerts-panel {
+      display: none;
+      background: rgba(255, 92, 92, 0.08);
+      border: 1px solid rgba(255, 92, 92, 0.26);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #f7f7fa;
+    }
+    .alerts-panel div + div {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card h3 {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card .amount {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+
+    .card.ingresos .amount { color: var(--brand-green); }
+    .card.fijos .amount { color: var(--text-main); }
+    .card.extras .amount { color: var(--brand-orange); }
+    .card.disfrute .amount { color: var(--brand-blue); }
+
+    .card.liquidez {
+      grid-column: span 2;
+      padding: 16px;
+      background: linear-gradient(145deg, rgba(0, 230, 118, 0.11), rgba(26, 26, 33, 0.95));
+      border-color: rgba(0, 230, 118, 0.28);
+      gap: 8px;
+    }
+
+    .liquidez-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.16);
+      color: var(--brand-green);
+    }
+
+    .card.liquidez .amount {
+      font-size: 28px;
+      color: var(--brand-green);
+      letter-spacing: -0.6px;
+    }
+
+    .card.liquidez .sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card.liquidez.warning {
+      background: linear-gradient(145deg, rgba(255, 159, 28, 0.12), rgba(26, 26, 33, 0.95));
+      border-color: rgba(255, 159, 28, 0.34);
+    }
+    .card.liquidez.warning .amount { color: var(--brand-orange); }
+    .card.liquidez.warning .status-pill {
+      background: rgba(255, 159, 28, 0.18);
+      color: var(--brand-orange);
+    }
+
+    .card.liquidez.critical {
+      background: linear-gradient(145deg, rgba(255, 92, 92, 0.14), rgba(26, 26, 33, 0.95));
+      border-color: rgba(255, 92, 92, 0.38);
+    }
+    .card.liquidez.critical .amount { color: var(--brand-red); }
+    .card.liquidez.critical .status-pill {
+      background: rgba(255, 92, 92, 0.18);
+      color: var(--brand-red);
+    }
+
+    .progress-wrap {
+      margin-top: 2px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-bar {
+      height: 7px;
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Export CTA */
+    .btn-export {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #031522;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Collapsible Sections */
+    .section-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 14px;
+      background: var(--bg-card);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .section-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .section-title-wrap {
+      min-width: 0;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .section-subtotal {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-add {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--brand-blue);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 12px;
+      transition: transform 0.2s ease;
+      padding: 4px;
+    }
+
+    .section-box.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .section-box.collapsed .items-list {
+      display: none;
+    }
+
+    /* Mobile-First Stacked Item Cards */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .item-card.is-paid {
+      opacity: 0.52;
+    }
+
+    .item-card.is-paid .input-text {
+      text-decoration: line-through;
+    }
+
+    .item-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-checkbox {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--brand-green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .input-text {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-text:focus,
+    .input-date:focus,
+    .input-num:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .btn-del-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 92, 92, 0.08);
+      color: var(--brand-red);
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-row-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-left: 30px;
+    }
+
+    .item-row-bottom.no-date {
+      grid-template-columns: 1fr;
+    }
+
+    .field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-prefix {
+      position: absolute;
+      left: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-date {
+      width: 100%;
+      height: 38px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-num {
+      width: 100%;
+      height: 38px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0 10px 0 38px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    /* Bottom-Sheet Modals on Mobile */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+      padding: 0;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.65);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border-color);
+      border-radius: 99px;
+      margin: 10px auto 2px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand-green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .report-body-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--bg-primary);
+    }
+
+    .report-text {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #e5e5ea;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .backup-textarea {
+      width: 100%;
+      height: 180px;
+      background: var(--bg-surface);
+      color: var(--brand-green);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 44px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--brand-blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: var(--bg-card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-primary {
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-green);
+      color: #04130a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn-secondary {
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 92, 92, 0.14);
+      color: var(--brand-red);
+      border: 1px solid rgba(255, 92, 92, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Local PIN Lock Overlay */
+    .pin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg-primary);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .pin-overlay.visible {
+      display: flex;
+    }
+
+    .pin-box {
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pin-box h2 {
+      font-size: 20px;
+      color: var(--brand-green);
+      font-weight: 800;
+    }
+
+    .pin-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 99px;
+      border: 2px solid var(--border-color);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pin-dot.filled {
+      background: var(--brand-green);
+      border-color: var(--brand-green);
+    }
+
+    .pin-error {
+      color: var(--brand-red);
+      font-size: 12.5px;
+      min-height: 18px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .pin-key {
+      width: 74px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-key.muted {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .pin-input-field {
+      width: 100%;
+      height: 46px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 8px;
+      outline: none;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(24px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Tablet / Desktop Enhancements */
+    @media (min-width: 560px) {
+      body {
+        padding: 20px 16px;
+      }
+
+      .app-shell {
+        min-height: auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 22px;
+        overflow: hidden;
+        padding-bottom: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .topbar {
+        padding: 14px 20px;
+      }
+
+      .icon-btn .btn-label {
+        display: inline;
+      }
+
+      .main-content {
+        padding: 16px 20px 0;
+      }
+
+      .modal {
+        align-items: center;
+        padding: 16px;
+      }
+
+      .modal-content {
+        border-radius: 18px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .item-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 8px 10px;
+      }
+
+      .item-row-top {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .item-row-top .btn-del-item {
+        order: 3;
+      }
+
+      .item-row-bottom {
+        padding-left: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .input-text {
+        height: 36px;
+        font-size: 13.5px;
+      }
+
+      .input-date {
+        width: 126px;
+        height: 36px;
+        font-size: 12px;
+      }
+
+      .input-num {
+        width: 122px;
+        height: 36px;
+        font-size: 13.5px;
+      }
+
+      .btn-del-item {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .app-shell, .modal-header button, .modal-footer, .sheet-handle, .pin-overlay, .toast { display: none !important; }
+      .modal { position: static; background: #fff; display: block !important; padding: 0; }
+      .modal-content { border: none; box-shadow: none; max-width: 100%; max-height: none; }
+      .report-body-container { background: #fff; padding: 0; }
+      .report-text { color: #000; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PANTALLA DE BLOQUEO PIN LOCAL -->
+<div class="pin-overlay" id="pinOverlay" aria-modal="true" role="dialog">
+  <div class="pin-box">
+    <h2>🔒 FinanzasPro AI</h2>
+    <p>Ingresa tu PIN de 4 dígitos para desbloquear tus finanzas locales.</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-error" id="pinError"></div>
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pressPinKey('1')">1</button>
+      <button class="pin-key" onclick="pressPinKey('2')">2</button>
+      <button class="pin-key" onclick="pressPinKey('3')">3</button>
+      <button class="pin-key" onclick="pressPinKey('4')">4</button>
+      <button class="pin-key" onclick="pressPinKey('5')">5</button>
+      <button class="pin-key" onclick="pressPinKey('6')">6</button>
+      <button class="pin-key" onclick="pressPinKey('7')">7</button>
+      <button class="pin-key" onclick="pressPinKey('8')">8</button>
+      <button class="pin-key" onclick="pressPinKey('9')">9</button>
+      <button class="pin-key muted" onclick="clearPinInput()">Limpiar</button>
+      <button class="pin-key" onclick="pressPinKey('0')">0</button>
+      <button class="pin-key muted" onclick="backspacePin()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>FinanzasPro AI</h1>
+      <p>Privado en tu dispositivo</p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnNotif" onclick="requestNotifications()" title="Alertas de vencimiento">
+        <span>🔔</span><span class="btn-label" id="btnNotifLabel">Alertas</span>
+      </button>
+      <button class="icon-btn" id="btnPin" onclick="openPinModal()" title="Bloqueo con PIN">
+        <span>🔒</span><span class="btn-label" id="btnPinLabel">PIN</span>
+      </button>
+      <button class="icon-btn" onclick="openBackupModal()" title="Respaldo y sincronización JSON">
+        <span>💾</span><span class="btn-label">Respaldo</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="controls-row">
+      <div class="month-selector">
+        <select id="monthSelect" onchange="loadPeriod()" aria-label="Seleccionar periodo"></select>
+      </div>
+      <button class="btn-month" onclick="addNewPeriod()">+ Mes</button>
+      <button class="btn-reset" onclick="resetCurrentPeriod()" title="Vaciar mes actual">Vaciar</button>
+    </div>
+
+    <div class="alerts-panel" id="alertsPanel">
+      <div id="alertsContainer"></div>
+    </div>
+
+    <section class="dashboard" aria-label="Resumen financiero">
+      <div class="card liquidez" id="cardLiquidez">
+        <div class="liquidez-top">
+          <h3>Flujo Líquido Disponible</h3>
+          <span class="status-pill" id="liquidezBadge">Saludable</span>
+        </div>
+        <div class="amount" id="dashLiquidez">RD$ 0</div>
+        <div class="sub" id="dashSubLiquidez">Comprometido: RD$ 0 | Pagado: 0/0</div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>Ejecución de compromisos</span>
+            <span id="progressLabel">0 de 0 (0%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="card ingresos">
+        <h3>Ingresos</h3>
+        <div class="amount" id="dashIngresos">RD$ 0</div>
+      </div>
+      <div class="card fijos">
+        <h3>Gastos Fijos</h3>
+        <div class="amount" id="dashFijos">RD$ 0</div>
+      </div>
+      <div class="card extras">
+        <h3>Pendiente Pago</h3>
+        <div class="amount" id="dashExtras">RD$ 0</div>
+      </div>
+      <div class="card disfrute">
+        <h3>Asignaciones</h3>
+        <div class="amount" id="dashDisfrute">RD$ 0</div>
+      </div>
+    </section>
+
+    <button class="btn-export" onclick="exportFinancialReport()">📊 Exportar Estado Financiero</button>
+
+    <section class="section-box" id="sec-ingresos">
+      <div class="section-header" onclick="toggleSection('sec-ingresos')">
+        <div class="section-title-group">
+          <span class="section-dot" style="background: var(--brand-green);"></span>
+          <div class="section-title-wrap">
+            <div class="section-title">Bloque 0 · Ingresos Netos</div>
+            <span class="section-subtotal" id="subIngresos">RD$ 0</span>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-add" onclick="event.stopPropagation(); addItem('ingresos')">+ Item</button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="items-list" id="bodyIngresos"></div>
+    </section>
+
+    <section class="section-box" id="sec-fijos">
+      <div class="section-header" onclick="toggleSection('sec-fijos')">
+        <div class="section-title-group">
+          <span class="section-dot" style="background: var(--text-main);"></span>
+          <div class="section-title-wrap">
+            <div class="section-title">Bloque 1 · Gastos Fijos</div>
+            <span class="section-subtotal" id="subFijos">RD$ 0</span>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-add" onclick="event.stopPropagation(); addItem('fijos')">+ Item</button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="items-list" id="bodyFijos"></div>
+    </section>
+
+    <section class="section-box" id="sec-extras">
+      <div class="section-header" onclick="toggleSection('sec-extras')">
+        <div class="section-title-group">
+          <span class="section-dot" style="background: var(--brand-orange);"></span>
+          <div class="section-title-wrap">
+            <div class="section-title">Bloque 2 · Pasivos y Vencimientos</div>
+            <span class="section-subtotal" id="subExtras">RD$ 0</span>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-add" onclick="event.stopPropagation(); addItem('extras')">+ Item</button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="items-list" id="bodyExtras"></div>
+    </section>
+
+    <section class="section-box" id="sec-disfrute">
+      <div class="section-header" onclick="toggleSection('sec-disfrute')">
+        <div class="section-title-group">
+          <span class="section-dot" style="background: var(--brand-blue);"></span>
+          <div class="section-title-wrap">
+            <div class="section-title">Bloque 3 · Asignaciones y Estilo</div>
+            <span class="section-subtotal" id="subDisfrute">RD$ 0</span>
+          </div>
+        </div>
+        <div class="section-actions">
+          <button class="btn-add" onclick="event.stopPropagation(); addItem('disfrute')">+ Item</button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="items-list" id="bodyDisfrute"></div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL DE REPORTE -->
+<div class="modal" id="reportModal" onclick="backdropClose(event, 'reportModal')">
+  <div class="modal-content">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <h2 id="modalPeriodTitle">ESTADO FINANCIERO</h2>
+      <button class="btn-close" onclick="closeModal('reportModal')">✕</button>
+    </div>
+    <div class="report-body-container">
+      <div class="report-text" id="reportTextContainer"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="copyReportText()">📋 Copiar</button>
+      <button class="btn-primary" onclick="window.print()">🖨️ PDF / Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE RESPALDO JSON -->
+<div class="modal" id="backupModal" onclick="backdropClose(event, 'backupModal')">
+  <div class="modal-content">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <h2>Respaldo y Sincronización</h2>
+      <button class="btn-close" onclick="closeModal('backupModal')">✕</button>
+    </div>
+    <div class="report-body-container">
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
+        Tus datos viven únicamente en este navegador. Exporta o importa un archivo JSON para sincronizar entre tu celular y tu PC.
+      </p>
+      <label class="file-upload-label">
+        📂 Cargar archivo JSON desde tu dispositivo
+        <input type="file" accept=".json,application/json" style="display:none" onchange="handleBackupFileUpload(event)">
+      </label>
+      <textarea id="backupJsonArea" class="backup-textarea" aria-label="Contenido JSON de respaldo"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="downloadBackupJson()">⬇️ Descargar JSON</button>
+      <button class="btn-primary" onclick="importBackupJson()">⬆️ Restaurar Texto</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIGURACIÓN DE PIN LOCAL -->
+<div class="modal" id="pinModal" onclick="backdropClose(event, 'pinModal')">
+  <div class="modal-content">
+    <div class="sheet-handle"></div>
+    <div class="modal-header">
+      <h2>Bloqueo Local con PIN</h2>
+      <button class="btn-close" onclick="closeModal('pinModal')">✕</button>
+    </div>
+    <div class="report-body-container">
+      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;" id="pinModalStatus">
+        Configura un PIN de 4 dígitos para proteger tus datos si alguien más toma este dispositivo.
+      </p>
+      <input type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" id="newPinInput" class="pin-input-field" placeholder="••••" aria-label="Nuevo PIN de 4 dígitos">
+    </div>
+    <div class="modal-footer" id="pinModalFooter">
+      <button class="btn-danger" id="btnRemovePin" onclick="removePin()" style="display:none;">Desactivar PIN</button>
+      <button class="btn-secondary" id="btnLockNow" onclick="lockNow()" style="display:none;">🔒 Bloquear</button>
+      <button class="btn-primary" id="btnSavePin" onclick="savePin()" style="grid-column: span 2;">Guardar PIN</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'finanzas_pro_pwa_v6';
+  const PIN_STORAGE_KEY = 'finanzas_pro_pin_hash_v1';
+
+  const MONTHS_ES = [
+    'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
+    'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'
+  ];
+
+  function getCurrentMonthKey() {
+    const now = new Date();
+    return `${MONTHS_ES[now.getMonth()]}_${now.getFullYear()}`;
+  }
+
+  function createEmptyPeriod() {
+    return { ingresos: [], fijos: [], extras: [], disfrute: [] };
+  }
+
+  let workingMemory = {};
+  let pinBuffer = '';
+  let toastTimer = null;
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.innerText = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function hashPin(pin) {
+    if (window.crypto && crypto.subtle) {
+      const data = new TextEncoder().encode('fp_local_pin_' + pin);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return btoa('fp_local_pin_' + pin);
+  }
+
+  function startDatabase() {
+    const localCopy = localStorage.getItem(STORAGE_KEY);
+    if (localCopy) {
+      try {
+        workingMemory = JSON.parse(localCopy);
+      } catch {
+        workingMemory = {};
+      }
+    }
+
+    if (!workingMemory || typeof workingMemory !== 'object' || Object.keys(workingMemory).length === 0) {
+      const defaultKey = getCurrentMonthKey();
+      workingMemory = { [defaultKey]: createEmptyPeriod() };
+      commitStorage();
+    }
+
+    buildMonthDropdown(Object.keys(workingMemory)[0]);
+    updateNotifButtonState();
+    updatePinButtonState();
+
+    if (localStorage.getItem(PIN_STORAGE_KEY)) {
+      showPinOverlay();
+    } else {
+      checkDueNotifications();
+    }
+  }
+
+  function commitStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(workingMemory));
+  }
+
+  function getSelectedPeriod() {
+    return document.getElementById('monthSelect').value;
+  }
+
+  function formatCurrency(num) {
+    return "RD$ " + Number(num || 0).toLocaleString('en-US');
+  }
+
+  function buildMonthDropdown(selectedKey = null) {
+    const selector = document.getElementById('monthSelect');
+    const keys = Object.keys(workingMemory);
+    const currentSelection = (selectedKey && workingMemory[selectedKey]) ? selectedKey : (workingMemory[selector.value] ? selector.value : keys[0]);
+    selector.innerHTML = '';
+    keys.forEach(periodKey => {
+      const opt = document.createElement('option');
+      opt.value = periodKey;
+      opt.innerText = periodKey.replace(/_/g, ' ');
+      if (periodKey === currentSelection) opt.selected = true;
+      selector.appendChild(opt);
+    });
+    loadPeriod();
+  }
+
+  function addNewPeriod() {
+    const now = new Date();
+    const nextMonth = MONTHS_ES[(now.getMonth() + 1) % 12];
+    const defaultYear = String(now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
+
+    const selectMes = prompt("Nombre del Mes (Ej: FEBRERO, MARZO):", nextMonth);
+    if (!selectMes) return;
+    const selectAnio = prompt("Año correspondiente:", defaultYear);
+    if (!selectAnio) return;
+
+    const formattedKey = `${selectMes.trim().toUpperCase().replace(/\s+/g, '_')}_${selectAnio.trim()}`;
+    if (workingMemory[formattedKey]) {
+      showToast("Ese periodo ya existe.");
+      return;
+    }
+
+    const sourceData = workingMemory[getSelectedPeriod()] || createEmptyPeriod();
+    workingMemory[formattedKey] = {
+      ingresos: JSON.parse(JSON.stringify(sourceData.ingresos || [])).map(x => ({ ...x, pagado: false })),
+      fijos: JSON.parse(JSON.stringify(sourceData.fijos || [])).map(x => ({ ...x, pagado: false })),
+      extras: [],
+      disfrute: JSON.parse(JSON.stringify(sourceData.disfrute || [])).map(x => ({ ...x, pagado: false }))
+    };
+    commitStorage();
+    buildMonthDropdown(formattedKey);
+    showToast(`Periodo ${formattedKey.replace(/_/g, ' ')} creado`);
+  }
+
+  function toggleSection(sectionId) {
+    document.getElementById(sectionId).classList.toggle('collapsed');
+  }
+
+  function addItem(blockKey) {
+    const period = getSelectedPeriod();
+    const section = document.getElementById(`sec-${blockKey}`);
+    if (section) section.classList.remove('collapsed');
+
+    workingMemory[period][blockKey].push({ desc: "", monto: 0, pagado: false, vence: "" });
+    commitStorage();
+    loadPeriod();
+
+    const idx = workingMemory[period][blockKey].length - 1;
+    const newInput = document.querySelector(`#row-${blockKey}-${idx} .input-text`);
+    if (newInput) newInput.focus();
+  }
+
+  function deleteItem(blockKey, index) {
+    workingMemory[getSelectedPeriod()][blockKey].splice(index, 1);
+    commitStorage();
+    loadPeriod();
+  }
+
+  function modifyText(blockKey, index, textVal) {
+    workingMemory[getSelectedPeriod()][blockKey][index].desc = textVal;
+    commitStorage();
+  }
+
+  function modifyDate(blockKey, index, dateVal) {
+    workingMemory[getSelectedPeriod()][blockKey][index].vence = dateVal;
+    commitStorage();
+    refreshCalculations();
+  }
+
+  function modifyMonto(blockKey, index, numVal) {
+    workingMemory[getSelectedPeriod()][blockKey][index].monto = Math.max(0, Number(numVal) || 0);
+    commitStorage();
+    refreshCalculations();
+  }
+
+  function toggleItemStatus(blockKey, index, checkedStatus) {
+    workingMemory[getSelectedPeriod()][blockKey][index].pagado = checkedStatus;
+    commitStorage();
+    const row = document.getElementById(`row-${blockKey}-${index}`);
+    if (row) row.classList.toggle('is-paid', checkedStatus);
+    refreshCalculations();
+  }
+
+  function resetCurrentPeriod() {
+    const period = getSelectedPeriod();
+    if (confirm(`¿Vaciar todos los registros de ${period.replace(/_/g, ' ')}?`)) {
+      workingMemory[period] = createEmptyPeriod();
+      commitStorage();
+      loadPeriod();
+      showToast("Periodo vaciado");
+    }
+  }
+
+  function loadPeriod() {
+    const data = workingMemory[getSelectedPeriod()];
+    if (!data) return;
+
+    const renderBlock = (containerId, blockKey, showDate = true, placeholder = "Descripción") => {
+      const container = document.getElementById(containerId);
+      const list = data[blockKey] || [];
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">Sin registros aún. Toca <b>+ Item</b> para agregar.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, i) => {
+        const isChecked = !!item.pagado;
+        return `
+          <div class="item-card ${isChecked ? 'is-paid' : ''}" id="row-${blockKey}-${i}">
+            <div class="item-row-top">
+              <input type="checkbox" class="item-checkbox" aria-label="Marcar como pagado" ${isChecked ? 'checked' : ''} onchange="toggleItemStatus('${blockKey}', ${i}, this.checked)">
+              <input type="text" class="input-text" placeholder="${placeholder}" value="${escapeHtml(item.desc || '')}" onchange="modifyText('${blockKey}', ${i}, this.value)">
+              <button class="btn-del-item" aria-label="Eliminar registro" onclick="deleteItem('${blockKey}', ${i})">🗑️</button>
+            </div>
+            <div class="item-row-bottom ${showDate ? '' : 'no-date'}">
+              ${showDate ? `
+                <div class="field-wrap">
+                  <input type="date" class="input-date" aria-label="Fecha de vencimiento" value="${escapeHtml(item.vence || '')}" onchange="modifyDate('${blockKey}', ${i}, this.value)">
+                </div>
+              ` : ''}
+              <div class="field-wrap">
+                <span class="currency-prefix">RD$</span>
+                <input type="number" inputmode="decimal" min="0" step="any" class="input-num" aria-label="Monto" value="${item.monto || ''}" placeholder="0" oninput="modifyMonto('${blockKey}', ${i}, this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    renderBlock('bodyIngresos', 'ingresos', false, 'Ej: Salario, Freelance...');
+    renderBlock('bodyFijos', 'fijos', true, 'Ej: Alquiler, Luz, Internet...');
+    renderBlock('bodyExtras', 'extras', true, 'Ej: Tarjeta, Cuota, Préstamo...');
+    renderBlock('bodyDisfrute', 'disfrute', true, 'Ej: Ahorro, Salidas, Personal...');
+    refreshCalculations();
+  }
+
+  function refreshCalculations() {
+    const data = workingMemory[getSelectedPeriod()];
+    if (!data) return;
+
+    const sumIngresos = (data.ingresos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumFijos = (data.fijos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumExtrasTotal = (data.extras || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumDisfrute = (data.disfrute || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+
+    const totalComprometido = sumFijos + sumExtrasTotal + sumDisfrute;
+    const netoLiquidez = sumIngresos - totalComprometido;
+
+    const allExpenses = [...(data.fijos || []), ...(data.extras || []), ...(data.disfrute || [])];
+    const pendienteDesembolso = allExpenses.reduce((acc, item) => acc + (!item.pagado ? (Number(item.monto) || 0) : 0), 0);
+    const totalItems = allExpenses.length;
+    const paidItems = allExpenses.filter(item => item.pagado).length;
+    const pctDone = totalItems > 0 ? Math.round((paidItems / totalItems) * 100) : 0;
+
+    document.getElementById('dashIngresos').innerText = formatCurrency(sumIngresos);
+    document.getElementById('dashFijos').innerText = formatCurrency(sumFijos);
+    document.getElementById('dashExtras').innerText = formatCurrency(pendienteDesembolso);
+    document.getElementById('dashDisfrute').innerText = formatCurrency(sumDisfrute);
+    document.getElementById('dashLiquidez').innerText = formatCurrency(netoLiquidez);
+    document.getElementById('dashSubLiquidez').innerText = `Comprometido: ${formatCurrency(totalComprometido)} · Pagado: ${paidItems}/${totalItems}`;
+
+    document.getElementById('subIngresos').innerText = formatCurrency(sumIngresos);
+    document.getElementById('subFijos').innerText = formatCurrency(sumFijos);
+    document.getElementById('subExtras').innerText = formatCurrency(sumExtrasTotal);
+    document.getElementById('subDisfrute').innerText = formatCurrency(sumDisfrute);
+
+    document.getElementById('progressLabel').innerText = `${paidItems} de ${totalItems} (${pctDone}%)`;
+    document.getElementById('progressFill').style.width = `${pctDone}%`;
+
+    const container = document.getElementById('alertsContainer');
+    const panel = document.getElementById('alertsPanel');
+    const card = document.getElementById('cardLiquidez');
+    const badge = document.getElementById('liquidezBadge');
+    container.innerHTML = '';
+    let count = 0;
+    card.className = "card liquidez";
+    badge.innerText = "Saludable";
+
+    if (netoLiquidez < 0) {
+      count++;
+      card.classList.add('critical');
+      badge.innerText = "Déficit";
+      container.innerHTML += `<div>🔴 <b>Déficit proyectado:</b> Faltan ${formatCurrency(Math.abs(netoLiquidez))} para cubrir todos los rubros del periodo.</div>`;
+    } else if (sumIngresos > 0) {
+      const ratio = (netoLiquidez / sumIngresos) * 100;
+      if (ratio < 8) {
+        count++;
+        card.classList.add('warning');
+        badge.innerText = "Margen ajustado";
+        container.innerHTML += `<div>🟡 <b>Margen ajustado:</b> Colchón libre de ${ratio.toFixed(1)}% (${formatCurrency(netoLiquidez)}).</div>`;
+      }
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    allExpenses.forEach(item => {
+      if (!item.pagado && item.vence) {
+        const dueDate = new Date(item.vence + "T00:00:00");
+        const diffDays = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+        if (diffDays < 0) {
+          count++;
+          container.innerHTML += `<div>⏰ <b>Vencido (${item.vence}):</b> ${escapeHtml(item.desc || 'Sin título')} (${formatCurrency(item.monto)})</div>`;
+        } else if (diffDays <= 3) {
+          count++;
+          const when = diffDays === 0 ? "HOY" : `en ${diffDays} día(s)`;
+          container.innerHTML += `<div>🔔 <b>Próximo a vencer (${when}):</b> ${escapeHtml(item.desc || 'Sin título')} (${formatCurrency(item.monto)})</div>`;
+        }
+      }
+    });
+
+    panel.style.display = count > 0 ? "block" : "none";
+  }
+
+  /* NOTIFICACIONES */
+  function updateNotifButtonState() {
+    const btn = document.getElementById('btnNotif');
+    const lbl = document.getElementById('btnNotifLabel');
+    if (!("Notification" in window)) {
+      btn.style.display = "none";
+      return;
+    }
+    if (Notification.permission === "granted") {
+      btn.classList.add("notif-active");
+      lbl.innerText = "Activas";
+    }
+  }
+
+  async function requestNotifications() {
+    if (!("Notification" in window)) {
+      showToast("Este navegador no soporta notificaciones.");
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    updateNotifButtonState();
+    if (permission === "granted") {
+      checkDueNotifications(true);
+      showToast("Alertas activadas");
+    } else {
+      showToast("Permiso de notificaciones bloqueado");
+    }
+  }
+
+  function checkDueNotifications(forceTest = false) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const lastNotified = localStorage.getItem('finanzas_last_notif_date');
+    if (!forceTest && lastNotified === todayStr) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const upcoming = [];
+
+    Object.values(workingMemory).forEach(data => {
+      [...(data.fijos || []), ...(data.extras || []), ...(data.disfrute || [])].forEach(item => {
+        if (!item.pagado && item.vence) {
+          const dueDate = new Date(item.vence + "T00:00:00");
+          const diffDays = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+          if (diffDays <= 3) {
+            upcoming.push(`${item.desc || 'Pago'} (${formatCurrency(item.monto)}) - ${item.vence}`);
+          }
+        }
+      });
+    });
+
+    if (upcoming.length > 0) {
+      new Notification("FinanzasPro AI: Recordatorio de Pagos", {
+        body: upcoming.slice(0, 3).join("\n"),
+        icon: "icon.svg",
+        tag: "finanzas-due-reminder"
+      });
+      localStorage.setItem('finanzas_last_notif_date', todayStr);
+    } else if (forceTest) {
+      new Notification("FinanzasPro AI: Alertas Activas", {
+        body: "No tienes pagos vencidos ni próximos en los siguientes 3 días.",
+        icon: "icon.svg"
+      });
+    }
+  }
+
+  /* BLOQUEO LOCAL PIN */
+  function updatePinButtonState() {
+    const hasPin = !!localStorage.getItem(PIN_STORAGE_KEY);
+    const btn = document.getElementById('btnPin');
+    const lbl = document.getElementById('btnPinLabel');
+    btn.classList.toggle('pin-active', hasPin);
+    lbl.innerText = hasPin ? 'PIN ✓' : 'PIN';
+  }
+
+  function openPinModal() {
+    const hasPin = !!localStorage.getItem(PIN_STORAGE_KEY);
+    document.getElementById('newPinInput').value = '';
+    document.getElementById('pinModalStatus').innerText = hasPin
+      ? 'El bloqueo con PIN está activo en este dispositivo. Puedes cambiarlo, bloquear ahora o desactivarlo.'
+      : 'Configura un PIN de 4 dígitos para proteger el acceso a tus finanzas en este dispositivo.';
+    document.getElementById('btnRemovePin').style.display = hasPin ? 'block' : 'none';
+    document.getElementById('btnLockNow').style.display = hasPin ? 'block' : 'none';
+    document.getElementById('pinModal').style.display = 'flex';
+  }
+
+  async function savePin() {
+    const pin = document.getElementById('newPinInput').value.trim();
+    if (!/^\d{4}$/.test(pin)) {
+      showToast("Ingresa exactamente 4 dígitos numéricos");
+      return;
+    }
+    const hashed = await hashPin(pin);
+    localStorage.setItem(PIN_STORAGE_KEY, hashed);
+    updatePinButtonState();
+    closeModal('pinModal');
+    showToast("PIN local guardado");
+  }
+
+  function removePin() {
+    localStorage.removeItem(PIN_STORAGE_KEY);
+    updatePinButtonState();
+    closeModal('pinModal');
+    showToast("PIN desactivado");
+  }
+
+  function lockNow() {
+    closeModal('pinModal');
+    showPinOverlay();
+  }
+
+  function showPinOverlay() {
+    pinBuffer = '';
+    updatePinDots();
+    document.getElementById('pinError').innerText = '';
+    document.getElementById('pinOverlay').classList.add('visible');
+  }
+
+  function updatePinDots() {
+    const dots = document.querySelectorAll('#pinDots .pin-dot');
+    dots.forEach((dot, idx) => dot.classList.toggle('filled', idx < pinBuffer.length));
+  }
+
+  async function pressPinKey(digit) {
+    if (pinBuffer.length >= 4) return;
+    pinBuffer += digit;
+    updatePinDots();
+    document.getElementById('pinError').innerText = '';
+
+    if (pinBuffer.length === 4) {
+      const savedHash = localStorage.getItem(PIN_STORAGE_KEY);
+      const enteredHash = await hashPin(pinBuffer);
+      if (enteredHash === savedHash) {
+        document.getElementById('pinOverlay').classList.remove('visible');
+        pinBuffer = '';
+        checkDueNotifications();
+      } else {
+        document.getElementById('pinError').innerText = 'PIN incorrecto. Intenta de nuevo.';
+        setTimeout(() => {
+          pinBuffer = '';
+          updatePinDots();
+        }, 300);
+      }
+    }
+  }
+
+  function backspacePin() {
+    pinBuffer = pinBuffer.slice(0, -1);
+    updatePinDots();
+  }
+
+  function clearPinInput() {
+    pinBuffer = '';
+    updatePinDots();
+    document.getElementById('pinError').innerText = '';
+  }
+
+  /* REPORTES Y RESPALDO */
+  function exportFinancialReport() {
+    const period = getSelectedPeriod();
+    const data = workingMemory[period];
+    const sumIngresos = (data.ingresos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumFijos = (data.fijos || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumExtras = (data.extras || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const sumDisfrute = (data.disfrute || []).reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const netoLiquidez = sumIngresos - sumFijos - sumExtras - sumDisfrute;
+
+    const pct = val => sumIngresos > 0 ? ((val / sumIngresos) * 100).toFixed(1) : "0.0";
+
+    const pendientes = [...(data.fijos || []), ...(data.extras || []), ...(data.disfrute || [])]
+      .filter(i => !i.pagado)
+      .map(i => `  - [ ] ${i.desc || 'Sin título'}: ${formatCurrency(i.monto)}${i.vence ? ` (Vence: ${i.vence})` : ''}`)
+      .join("\n") || "  - Todo liquidado en este periodo.";
+
+    const reportText = `======================================
+ ESTADO FINANCIERO EJECUTIVO
+======================================
+PERIODO: ${period.replace(/_/g, ' ')}
+MONEDA : Pesos Dominicanos (RD$)
+--------------------------------------
+RESUMEN DEL PERIODO:
+• Ingresos Totales : ${formatCurrency(sumIngresos)} (100%)
+• Gastos Fijos     : ${formatCurrency(sumFijos)} (${pct(sumFijos)}%)
+• Pasivos/Atrasos  : ${formatCurrency(sumExtras)} (${pct(sumExtras)}%)
+• Asignaciones     : ${formatCurrency(sumDisfrute)} (${pct(sumDisfrute)}%)
+--------------------------------------
+» MARGEN LIBRE     : ${formatCurrency(netoLiquidez)} (${pct(netoLiquidez)}%)
+
+COMPROMISOS PENDIENTES DE EJECUTAR:
+${pendientes}
+
+Generado el ${new Date().toLocaleDateString('es-DO')} por FinanzasPro AI.`;
+
+    document.getElementById('modalPeriodTitle').innerText = `REPORTE: ${period.replace(/_/g, ' ')}`;
+    document.getElementById('reportTextContainer').innerText = reportText;
+    document.getElementById('reportModal').style.display = "flex";
+  }
+
+  function copyReportText() {
+    const text = document.getElementById('reportTextContainer').innerText;
+    navigator.clipboard.writeText(text)
+      .then(() => showToast("Reporte copiado al portapapeles"))
+      .catch(() => showToast("No se pudo copiar automáticamente"));
+  }
+
+  function openBackupModal() {
+    document.getElementById('backupJsonArea').value = JSON.stringify(workingMemory, null, 2);
+    document.getElementById('backupModal').style.display = "flex";
+  }
+
+  function downloadBackupJson() {
+    const blob = new Blob([JSON.stringify(workingMemory, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `finanzas_respaldo_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Respaldo descargado");
+  }
+
+  function handleBackupFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById('backupJsonArea').value = reader.result;
+      importBackupJson();
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function importBackupJson() {
+    try {
+      const parsed = JSON.parse(document.getElementById('backupJsonArea').value);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || Object.keys(parsed).length === 0) {
+        throw new Error("Formato inválido");
+      }
+      workingMemory = parsed;
+      commitStorage();
+      buildMonthDropdown(Object.keys(workingMemory)[0]);
+      closeModal('backupModal');
+      showToast("Datos restaurados correctamente");
+    } catch (e) {
+      showToast("Error al leer JSON: " + e.message);
+    }
+  }
+
+  function backdropClose(event, id) {
+    if (event.target.id === id) closeModal(id);
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  window.onload = startDatabase;
+</script>
+</body>
+</html>
